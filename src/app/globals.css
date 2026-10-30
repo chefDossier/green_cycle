@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+:root {
+  /* Mise à jour des fonds avec le blanc/ivoire doux organique de GreenCycle */
+  --background: #FCFBFA;
+  --foreground: #032B14; /* Vert forêt très sombre au lieu du noir pur */
+  
+  /* Variables de la marque issues du logo */
+  --brand-dark: #032B14;
+  --brand-green: #0A602F;
+  --brand-lightGreen: #16A34A;
+  --brand-gold: #B08926;
+  --brand-lightGold: #D4AF37;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  
+  /* Injection propre des classes utilitaires pour ton HTML (ex: bg-brand-green, text-brand-gold) */
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-green: var(--brand-green);
+  --color-brand-lightGreen: var(--brand-lightGreen);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-lightGold: var(--brand-lightGold);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* EFFET SIGNATURE REQUIS : Les icônes doivent être très visibles et leur couleur 
+   doit se propager doucement au survol sans effet de flash (durée de transition soignée).
+*/
+.icon-soft-propagate {
+  color: var(--brand-green);
+  transition: color 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Propagation douce déclenchée dès que la souris survole la carte parente (classe .group) */
+.group:hover .icon-soft-propagate {
+  color: var(--brand-lightGold);
+  transform: scale(1.1) translateY(-1px);
+}
+
+/* Suppression rigoureuse des ombres lourdes ou archaïques pour préserver le design épuré */
+* {
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   CUSTOM STRUCTURAL SCROLLBAR WITH ORIENTED GRADIENTS (TAILWIND v4 COMPATIBLE)
+   ========================================================================== */
+
+/* Configuration pour Firefox (Gère uniquement une couleur unie) */
+html, body, *, .custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--brand-green) var(--background);
+}
+
+/* Empêche les sauts de mise en page lors de l'apparition de la scrollbar */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Force la taille sur tous les conteneurs et fenêtres Webkit */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.custom-scrollbar::-webkit-scrollbar,
+*[overflow*="auto"]::-webkit-scrollbar,
+*[overflow*="scroll"]::-webkit-scrollbar {
+  width: 6px !important;
+  height: 6px !important;
+}
+
+/* Piste de la scrollbar (Track) */
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track,
+.custom-scrollbar::-webkit-scrollbar-track,
+*[overflow*="auto"]::-webkit-scrollbar-track,
+*[overflow*="scroll"]::-webkit-scrollbar-track {
+  background: var(--background) !important;
+}
+
+/* 1. APPLICATION DU DEGRADÉ SUR LES BARRES VERTICALES (Défilement de haut en bas) */
+html::-webkit-scrollbar-thumb:vertical,
+body::-webkit-scrollbar-thumb:vertical,
+.custom-scrollbar::-webkit-scrollbar-thumb:vertical,
+*[overflow*="auto"]::-webkit-scrollbar-thumb:vertical,
+*[overflow*="scroll"]::-webkit-scrollbar-thumb:vertical {
+  background: linear-gradient(to bottom, var(--brand-dark) 0%, var(--brand-green) 100%) !important;
+  border-radius: 0px !important;
+}
+
+/* 2. APPLICATION DU DEGRADÉ SUR LES BARRES HORIZONTALES (Défilement de gauche à droite) */
+html::-webkit-scrollbar-thumb:horizontal,
+body::-webkit-scrollbar-thumb:horizontal,
+.custom-scrollbar::-webkit-scrollbar-thumb:horizontal,
+*[overflow*="auto"]::-webkit-scrollbar-thumb:horizontal,
+*[overflow*="scroll"]::-webkit-scrollbar-thumb:horizontal {
+  background: linear-gradient(to right, var(--brand-dark) 0%, var(--brand-green) 100%) !important;
+  border-radius: 0px !important;
+}
+
+/* 3. ETAT SURVOLÉ (Hover) : Passage dynamique au dégradé Or / Émeraude */
+html::-webkit-scrollbar-thumb:vertical:hover,
+body::-webkit-scrollbar-thumb:vertical:hover,
+.custom-scrollbar::-webkit-scrollbar-thumb:vertical:hover,
+*[overflow*="auto"]::-webkit-scrollbar-thumb:vertical:hover,
+*[overflow*="scroll"]::-webkit-scrollbar-thumb:vertical:hover {
+  background: linear-gradient(to bottom, var(--brand-gold) 0%, var(--brand-lightGreen) 100%) !important;
+}
+
+html::-webkit-scrollbar-thumb:horizontal:hover,
+body::-webkit-scrollbar-thumb:horizontal:hover,
+.custom-scrollbar::-webkit-scrollbar-thumb:horizontal:hover,
+*[overflow*="auto"]::-webkit-scrollbar-thumb:horizontal:hover,
+*[overflow*="scroll"]::-webkit-scrollbar-thumb:horizontal:hover {
+  background: linear-gradient(to right, var(--brand-gold) 0%, var(--brand-lightGreen) 100%) !important;
+}
+
